@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital – Senhas Seguras com Matemática</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔒 Segurança Digital</h1>
+      <p>Utilizando Matemática para Programar Senhas Seguras</p>
+    </header>
+
+    <!-- Gerador -->
+    <div class="card">
+      <h2>⚙️ Gerador de Senhas Seguras</h2>
+
+      <div class="controls">
+        <div>
+          <label for="length">Comprimento da senha: <span id="lengthValue">16</span></label>
+          <input type="range" id="length" min="8" max="64" value="16">
+        </div>
+
+        <div>
+          <label>Conjuntos de caracteres</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" id="upper" checked> A-Z</label>
+            <label><input type="checkbox" id="lower" checked> a-z</label>
+            <label><input type="checkbox" id="numbers" checked> 0-9</label>
+            <label><input type="checkbox" id="symbols" checked> !@#$...</label>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="gerarSenha()">Gerar Senha Segura</button>
+
+      <div class="password-display" id="passwordDisplay">
+        Clique em "Gerar Senha Segura"
+        <button class="copy-btn" onclick="copiarSenha()" title="Copiar">Copiar</button>
+      </div>
+
+      <div class="strength-bar">
+        <div class="strength-fill" id="strengthFill"></div>
+      </div>
+      <div class="strength-text" id="strengthText">Força: —</div>
+
+      <div class="stats">
+        <div class="stat-box">
+          <div class="label">Entropia</div>
+          <div class="value" id="entropy">— bits</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Possibilidades</div>
+          <div class="value" id="possibilities">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Tempo estimado*</div>
+          <div class="value" id="crackTime">—</div>
+        </div>
+      </div>
+      <p style="font-size:0.8rem; color:var(--muted); margin-top:12px;">
+        * Estimativa considerando 10 bilhões de tentativas por segundo (ataque offline potente).
+      </p>
+    </div>
+
+    <!-- Matemática -->
+    <div class="card">
+      <h2>📐 A Matemática por trás da segurança</h2>
+      
+      <p>O número total de senhas possíveis é dado por:</p>
+      <div class="math-box">
+        N<sup>L</sup><br>
+        onde N = tamanho do alfabeto e L = comprimento da senha
+      </div>
+
+      <p>A <strong>entropia</strong> (medida de aleatoriedade em bits) é:</p>
+      <div class="math-box">
+        H = L × log₂(N)
+      </div>
+
+      <p>
+        Quanto maior a entropia, mais difícil fica descobrir a senha por força bruta.
+        Recomenda-se no mínimo <strong>80–100 bits</strong> para senhas importantes.
+      </p>
+    </div>
+
+    <!-- Dicas -->
+    <div class="card">
+      <h2>✅ Boas práticas</h2>
+      <ul class="tips">
+        <li>Prefira senhas longas (16+ caracteres) a senhas curtas cheias de símbolos.</li>
+        <li>Use um gerenciador de senhas (Bitwarden, KeePass, 1Password...).</li>
+        <li>Nunca reutilize a mesma senha em sites diferentes.</li>
+        <li>Ative autenticação de dois fatores (2FA) sempre que possível.</li>
+        <li>Em sistemas reais, armazene apenas o hash da senha (bcrypt, Argon2, scrypt) com salt único.</li>
+        <li>Evite informações pessoais, datas e padrões de teclado.</li>
+      </ul>
+    </div>
+
+    <footer>
+      Unidade de Segurança Digital • Matemática aplicada à cibersegurança
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
